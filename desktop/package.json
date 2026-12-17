@@ -1,0 +1,35 @@
+{
+  "name": "truta-bizarre-desktop",
+  "version": "1.0.0",
+  "description": "Fichas e manual de Stands para GURPS 4e (Windows)",
+  "author": "Truta",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "app.truta.bizarre",
+    "productName": "Truta Bizarre Adventure",
+    "files": ["main.js", "www/**", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": { "artifactName": "Truta-Portatil-${version}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Truta-Instalador-${version}.${ext}"
+    }
+  }
+}
